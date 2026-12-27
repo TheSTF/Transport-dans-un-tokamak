@@ -1,6 +1,9 @@
 #ifndef PARAMS_H
 #define PARAMS_H
 
+
+/* definition de la structure params : qui contient tous les parametres du tokamak */
+
 typedef struct t_params{
     
     double R0; /* grand rayon [m] */
@@ -17,10 +20,9 @@ typedef struct t_params{
     double P_nbi_nom; /*puissance NBI [W]*/
     double sigma_nbi; /*largeur du depot NBI [m]*/
 
-
-
-
 } Params;
+
+/* prototypes : qui permettent de manipuler les parametres du tokamak */
 
 Params params_machine(void);
 Params params_iter(void);

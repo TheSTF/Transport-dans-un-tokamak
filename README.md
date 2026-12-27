@@ -116,7 +116,7 @@ Le développement suit un plan incrémental avec critères quantitatifs (détail
 
 * ITER Physics Expert Groups on Confinement and Transport and Confinement Modelling and Database, *Chapter 2: Plasma confinement and transport* Nuclear Fusion, Vol. 39, No. 12 (1999).
 * F. Wagner The basis of ITER confinement  (2009).
-* Martin Greenwald 2002 Plasma Phys. Control. Fusion 44 R27.
+* M. Greenwald, « Density limits in toroidal plasmas », Plasma Phys. Control. Fusion 44 (2002) R27.
 * F. Troyon et al., *MHD-limits to plasma confinement*, Plasma Phys. Control. Fusion 26 (1984).
 * Y. R. Martin et al., *Power requirement for accessing the H-mode in ITER*, J. Phys. Conf. Ser. 123 (2008) 012033.
 

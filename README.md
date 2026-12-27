@@ -114,10 +114,10 @@ Le développement suit un plan incrémental avec critères quantitatifs (détail
 
 ## Références principales
 
-* J. Wesson, *Tokamaks*, 4e éd., Oxford University Press, 2011.
-* ITER Physics Expert Groups, *ITER Physics Basis*, Nucl. Fusion 39 (1999) 2137 — loi d'échelle IPB98(y,2).
-* M. Greenwald, *Density limits in toroidal plasmas*, Plasma Phys. Control. Fusion 44 (2002) R27.
-* F. Troyon et al., *MHD-limits to plasma confinement*, Plasma Phys. Control. Fusion 26 (1984) 209.
+* ITER Physics Expert Groups on Confinement and Transport and Confinement Modelling and Database, *Chapter 2: Plasma connement and transport* Nuclear Fusion, Vol. 39, No. 12 (1999).
+* F. Wagner The basis of ITER confinement  (2009).
+* Martin Greenwald 2002 Plasma Phys. Control. Fusion 44 R27.
+* F. Troyon et al., *MHD-limits to plasma confinement*, Plasma Phys. Control. Fusion 26 (1984).
 * Y. R. Martin et al., *Power requirement for accessing the H-mode in ITER*, J. Phys. Conf. Ser. 123 (2008) 012033.
 
 ---

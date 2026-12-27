@@ -114,7 +114,7 @@ Le développement suit un plan incrémental avec critères quantitatifs (détail
 
 ## Références principales
 
-* ITER Physics Expert Groups on Confinement and Transport and Confinement Modelling and Database, *Chapter 2: Plasma connement and transport* Nuclear Fusion, Vol. 39, No. 12 (1999).
+* ITER Physics Expert Groups on Confinement and Transport and Connement Modelling and Database, *Chapter 2: Plasma connement and transport* Nuclear Fusion, Vol. 39, No. 12 (1999).
 * F. Wagner The basis of ITER confinement  (2009).
 * Martin Greenwald 2002 Plasma Phys. Control. Fusion 44 R27.
 * F. Troyon et al., *MHD-limits to plasma confinement*, Plasma Phys. Control. Fusion 26 (1984).

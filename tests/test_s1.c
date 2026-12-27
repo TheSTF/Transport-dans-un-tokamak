@@ -8,16 +8,7 @@
 
 static int failures = 0;
 
-static void check_rel(const char *name, double got, double ref, double tol) {
-    double err = fabs(got - ref) / fabs(ref);
-    if (err > tol) {
-        fprintf(stderr, "[FAIL] %s: got=%.6g ref=%.6g err=%.3e > %.3e\n",
-                name, got, ref, err, tol);
-        failures++;
-    } else {
-        printf("[ OK ] %s: %.6g (err=%.2e)\n", name, got, err);
-    }
-}
+static void check_rel(const char *name, double got, double ref, double tol);
 
 int main(void) {
     /* 1. Conversions keV <-> J */
@@ -61,4 +52,15 @@ int main(void) {
     free(m129);
 
     return (failures == 0) ? 0 : 1;
+}
+
+static void check_rel(const char *name, double got, double ref, double tol) {
+    double err = fabs(got - ref) / fabs(ref);
+    if (err > tol) {
+        fprintf(stderr, "[FAIL] %s: got=%.6g ref=%.6g err=%.3e > %.3e\n",
+                name, got, ref, err, tol);
+        failures++;
+    } else {
+        printf("[ OK ] %s: %.6g (err=%.2e)\n", name, got, err);
+    }
 }

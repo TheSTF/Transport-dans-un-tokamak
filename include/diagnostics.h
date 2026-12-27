@@ -31,8 +31,6 @@ double tau_ipb98(const Params *p, double P_loss_W);  /* [s]    */
 double p_lh_martin(const Params *p);                 /* [W]    */
 
 /* Bilan d'energie 2D (S3) */
-void   diag_compute(Diag *d,
-                    const Field *T, const Field *T_old,
-                    const unsigned char *mask, const Params *p, double dt);
+void   diag_compute(Diag *d, const Field *T, const Field *T_old, const unsigned char *mask, const Params *p, double dt);
 
 #endif /* TOKAMAK_DIAGNOSTICS_H */

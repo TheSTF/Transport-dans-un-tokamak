@@ -6,7 +6,7 @@
 
 Solveur **C11** de transport thermique 2D axisymétrique en coupe poloïdale $(R, Z)$ pour un plasma de tokamak, accompagné d'une suite de vérification numérique et d'un post-traitement Python.
 
-> **Question scientifique.** Ce projet ne cherche pas à « démontrer la fusion » : il construit un solveur de diffusion thermique vérifié, le calibre sur la loi d'échelle empirique **IPB98(y,2)** utilisée pour dimensionner ITER, et répond à une question quantitative : *quelle température centrale une machine compacte ($R_0 = 1{,}0\text{ m}$, $B_0 = 5{,}0\text{ T}$, $I_p = 1{,}0\text{ MA}$) peut-elle atteindre, et pourquoi n'atteint-elle pas 150 millions de degrés ?*
+> **Question scientifique.** Ce projet ne cherche pas à « démontrer la fusion » : il construit un solveur de diffusion thermique vérifié, le calibre sur la loi d'échelle empirique **IPB98(y,2)** utilisée pour dimensionner ITER, et répond à une question quantitative : *quelle température centrale une machine compacte ( R_0 = 1.0 m, B_0 = 5.0 T, I_p = 1.0 MA ) peut-elle atteindre, et pourquoi n'atteint-elle pas 150 millions de degrés ?*
 
 ---
 
@@ -116,7 +116,6 @@ Le développement suit un plan incrémental avec critères quantitatifs (détail
 
 * J. Wesson, *Tokamaks*, 4e éd., Oxford University Press, 2011.
 * ITER Physics Expert Groups, *ITER Physics Basis*, Nucl. Fusion 39 (1999) 2137 — loi d'échelle IPB98(y,2).
-* F. Wagner, *The basis of ITER confinement*, Max-Planck-Institut für Plasmaphysik, Greifswald.
 * M. Greenwald, *Density limits in toroidal plasmas*, Plasma Phys. Control. Fusion 44 (2002) R27.
 * F. Troyon et al., *MHD-limits to plasma confinement*, Plasma Phys. Control. Fusion 26 (1984) 209.
 * Y. R. Martin et al., *Power requirement for accessing the H-mode in ITER*, J. Phys. Conf. Ser. 123 (2008) 012033.

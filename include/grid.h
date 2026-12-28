@@ -3,6 +3,8 @@
 
 #include "params.h"
 
+/* definition des structures */
+
 typedef struct {
     int nr;
     int nz;
@@ -17,13 +19,22 @@ typedef struct {
     double *v; /* stockage linearise : v[i + nr * j], i rapide */
 } Field;
 
+<<<<<<< HEAD
 int    grid_init(Grid *g, const Params *p, int nr, int nz);
+=======
+
+/* prototypes et fonctions : qui permettent de manipuler la grille */
+
+void   grid_init(Grid *g, const Params *p, int nr, int nz);
+>>>>>>> 024bcc128ac2165626ed46222556c63e7df50e42
 double grid_r(const Grid *g, int i);
 double grid_z(const Grid *g, int j);
 
+/* prototypes et fonctions : qui permettent de manipuler les champs */
 int    field_alloc(Field *f, const Grid *g);
 void   field_free(Field *f);
 
+/* prototypes et fonctions : qui permettent de manipuler les masques */
 void   mask_build(unsigned char *mask, const Grid *g, const Params *p);
 double mask_volume(const unsigned char *mask, const Grid *g);
 

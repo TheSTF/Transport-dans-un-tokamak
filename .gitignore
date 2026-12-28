@@ -1,4 +1,6 @@
 *.o
+*.d
+.git_hash*
 tokamak_cli
 test_s1
 test_s1_asan

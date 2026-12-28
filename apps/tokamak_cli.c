@@ -7,6 +7,11 @@
 
 int main(void) {
     Params p = params_machine();
+    
+    if (params_validate(&p) != 0) {
+        fprintf(stderr, "Parametres machine invalides\n");
+        return 1;
+    }
     params_print(&p);
 
     printf("V      = %.3f m^3\n", plasma_volume(&p));
@@ -19,9 +24,13 @@ int main(void) {
     printf("P_LH   = %.2f MW\n", p_lh_martin(&p) * 1e-6);
 
     Grid g;
-    grid_init(&g, &p, 65, 65);
+    if (grid_init(&g, &p, 65, 65) != 0) {
+        fprintf(stderr, "Erreur d'initialisation de la grille\n");
+        return 1;
+    }
 
-    unsigned char *mask = calloc((size_t)g.nr * (size_t)g.nz, sizeof(unsigned char));
+    size_t n_cells = (size_t)g.nr * (size_t)g.nz;
+    unsigned char *mask = calloc(n_cells, sizeof(unsigned char));
     Field f;
     if (!mask || field_alloc(&f, &g) != 0) {
         free(mask);
@@ -32,11 +41,11 @@ int main(void) {
     mask_build(mask, &g, &p);
     printf("V_mask = %.3f m^3 (65x65)\n", mask_volume(mask, &g));
 
-    for (int k = 0; k < g.nr * g.nz; ++k) {
+    for (size_t k = 0; k < n_cells; ++k) {
         f.v[k] = (double)mask[k];
     }
 
-    int rc = io_write_csv("mask.csv", &f);
+    int rc = io_write_csv("mask.csv", &f, &p);
     field_free(&f);
     free(mask);
 

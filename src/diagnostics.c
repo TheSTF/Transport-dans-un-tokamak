@@ -11,33 +11,53 @@ double joule_to_kev(double T_J) {
 }
 
 double plasma_volume(const Params *p) {
+    if (!p || p->R0 <= 0.0 || p->a <= 0.0 || p->kappa <= 0.0) {
+        return NAN;
+    }
     return 2.0 * PHYS_PI * PHYS_PI * p->R0 * p->a * p->a * p->kappa;
 }
 
 double greenwald_density(const Params *p) {
+    if (!p || p->Ip <= 0.0 || p->a <= 0.0) {
+        return NAN;
+    }
     double Ip_MA = p->Ip * 1.0e-6;
     double nG_20 = Ip_MA / (PHYS_PI * p->a * p->a);
     return nG_20 * 1.0e20;
 }
 
 double beta_max_troyon(const Params *p) {
+    if (!p || p->Ip <= 0.0 || p->a <= 0.0 || p->B0 <= 0.0) {
+        return NAN;
+    }
     double Ip_MA = p->Ip * 1.0e-6;
     return 2.8 * Ip_MA / (p->a * p->B0);
 }
 
 double q95_estimate(const Params *p) {
-    double Ip_MA = p->Ip * 1.0e-6;
+    if (!p || p->R0 <= 0.0 || p->a <= 0.0 || p->a >= p->R0 ||
+        p->B0 <= 0.0 || p->Ip <= 0.0 || p->kappa <= 0.0 ||
+        fabs(p->delta) >= 1.0) {
+        return NAN;
+    }
     double eps   = p->a / p->R0;
     double d     = p->delta;
     double k     = p->kappa;
 
-    double q_cyl = 5.0 * p->a * p->a * p->B0 / (p->R0 * Ip_MA);
+    /* q_cyl en SI : 2*pi*a^2*B0 / (mu0*R0*Ip) == 5*a^2*B0 / (R0*Ip_MA) */
+    double q_cyl = (2.0 * PHYS_PI * p->a * p->a * p->B0) /
+                   (PHYS_MU0 * p->R0 * p->Ip);
     double shape = (1.0 + k * k * (1.0 + 2.0 * d * d - 1.2 * d * d * d)) / 2.0;
     double tor   = (1.17 - 0.65 * eps) / ((1.0 - eps * eps) * (1.0 - eps * eps));
     return q_cyl * shape * tor;
 }
 
 double tau_ipb98(const Params *p, double P_loss_W) {
+    if (!p || !isfinite(P_loss_W) || P_loss_W <= 0.0 ||
+        p->Ip <= 0.0 || p->B0 <= 0.0 || p->n <= 0.0 ||
+        p->R0 <= 0.0 || p->a <= 0.0 || p->kappa <= 0.0 || p->M <= 0.0) {
+        return NAN;
+    }
     double Ip_MA = p->Ip * 1.0e-6;
     double n19   = p->n * 1.0e-19;
     double P_MW  = P_loss_W * 1.0e-6;
@@ -55,9 +75,14 @@ double tau_ipb98(const Params *p, double P_loss_W) {
 }
 
 double p_lh_martin(const Params *p) {
-    double n20 = p->n * 1.0e-20;
-    double S   = 4.0 * PHYS_PI * PHYS_PI * p->R0 * p->a
-               * sqrt((1.0 + p->kappa * p->kappa) / 2.0);
+    if (!p || p->n <= 0.0 || p->B0 <= 0.0 ||
+        p->R0 <= 0.0 || p->a <= 0.0 || p->kappa <= 0.0) {
+        return NAN;
+    }
+    /* Loi de Martin et al. (2008), Eq. (2), calibree en deuterium (single-null) */
+    double n20  = p->n * 1.0e-20;
+    double S    = 4.0 * PHYS_PI * PHYS_PI * p->R0 * p->a
+                * sqrt((1.0 + p->kappa * p->kappa) / 2.0);
     double P_MW = 0.0488 * pow(n20, 0.717) * pow(p->B0, 0.803) * pow(S, 0.941);
     return P_MW * 1.0e6;
 }

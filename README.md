@@ -56,9 +56,9 @@ pip install -r scripts/requirements.txt
 
 | Commande | Action |
 | :--- | :--- |
-| `make` | Compile la bibliothèque et l'exécutable `tokamak_cli` (`-std=c11 -Wall -Wextra -Werror -O2`) |
+| `make` | Compile la bibliothèque et l'exécutable `tokamak_cli` (`-std=c11 -Wall -Wextra -Werror -Wpedantic -O2`) |
 | `make test` | Compile et exécute la suite de tests unitaires et de vérification |
-| `make asan` | Exécute les tests sous `AddressSanitizer` + `UndefinedBehaviorSanitizer` |
+| `make asan` | Exécute les tests sous `AddressSanitizer` + `UndefinedBehaviorSanitizer` (bloquants) |
 | `make figures` | Lance la simulation et génère les figures Python |
 | `make clean` | Supprime les objets et binaires compilés |
 
@@ -85,17 +85,17 @@ Le cœur numérique est conçu comme une bibliothèque C sans dépendance graphi
 
 ## Avancement et critères d'acceptation
 
-Le développement suit un plan incrémental avec critères quantitatifs (détails dans le cahier des charges v2.1) :
+Le développement suit un plan incrémental avec critères quantitatifs (détails dans le cahier des charges v2.2) :
 
 | Critère | Vérification | Seuil | Statut |
 | :---: | :--- | :---: | :---: |
-| **S1** | Diagnostics 0D ($\tau_E$ ITER $= 3{,}68\text{ s}$), grille, masque ($V \to 5{,}37\text{ m}^3$), export CSV | $\pm 1\,\%$ / $\pm 2\,\%$ | **Validé** |
-| **CA1** | Ordre de convergence spatial (solution manufacturée sur $33$, $65$, $129$ points) | $2{,}0 \pm 0{,}2$ | En cours (S2) |
+| **S1** | Diagnostics 0D ($\tau_E$ ITER $= 3{,}68\text{ s}$, $P_{LH}$), grille sécurisée, masque ($V \to 5{,}37\text{ m}^3$), export CSV traçable | $\pm 1\,\%$ / $\pm 2\,\%$ | **Validé & durci** |
+| **CA1** | Ordre de convergence spatial $L_2$ (solution manufacturée sur $33$, $65$, $129$ points) | $2{,}0 \pm 0{,}2$ | Planifié (S2) |
 | **CA2** | Résidu du bilan d'énergie $|dW/dt - (P_{\text{chauff}} - P_{\text{pertes}})| / P_{\text{chauff}}$ | $< 1\,\%$ | Planifié (S3) |
-| **CA3** | Profil stationnaire vs solution analytique cylindrique ($R_0 = 100\text{ m}$) | écart max $< 2\,\%$ | Planifié (S3) |
-| **CA4** | Calibration de $\chi$ sur IPB98 ($H_{98} = 1{,}00 \pm 0{,}10$) et mesure de $T_0$ | valeur + incertitude | Planifié (S3) |
-| **CA5** | Affichage des 5 diagnostics 0D ($f_{GW}$, $\beta_N$, $q_{95}$, $nT\tau_E$, $P_{LH}$) avec statut OK/KO | 5 valeurs | Planifié (S3) |
-| **CA6** | `-Wall -Wextra -Werror`, ASan/UBSan + Valgrind propres, $\ge 8$ tests, hash Git dans les sorties | $0$ erreur | En cours (S1 à S4) |
+| **CA3** | Profil stationnaire vs solution analytique cylindrique ($R_0 = 100\text{ m}$, $\kappa = 1$, source uniforme) | écart max $< 2\,\%$ | Planifié (S3) |
+| **CA4** | Calibration de $\chi$ sur IPB98 ($H_{98} = 1{,}00 \pm 0{,}10$, $\tau_E = W_{\text{th}}/P_{\text{pertes}}$) et mesure de $T_0$ | valeur + incertitude | Planifié (S3) |
+| **CA5** | Affichage des 5 diagnostics 0D ($f_{GW}$, $\beta_N$, $q_{95}$, $nT_0\tau_E$, $P_{LH}$) avec statut OK/KO | 5 valeurs | Planifié (S3) |
+| **CA6** | `-Wall -Wextra -Werror -Wpedantic`, ASan/UBSan + Valgrind propres, $\ge 8$ tests, config + hash Git dans les sorties | $0$ erreur | En cours (S1 à S4) |
 | **CA7** | Équilibre magnétique Grad-Shafranov (SOR) vs Solov'ev ($65 \times 65$) | erreur $< 1\,\%$, ordre 2 | Niveau B (2027) |
 
 ---
@@ -116,6 +116,7 @@ Le développement suit un plan incrémental avec critères quantitatifs (détail
 
 * J. Wesson, *Tokamaks*, 4e éd., Oxford University Press, 2011.
 * ITER Physics Expert Groups, *ITER Physics Basis*, Nucl. Fusion 39 (1999) 2137 — loi d'échelle IPB98(y,2).
+* F. Wagner, *The basis of ITER confinement*, Max-Planck-Institut für Plasmaphysik, Greifswald.
 * M. Greenwald, *Density limits in toroidal plasmas*, Plasma Phys. Control. Fusion 44 (2002) R27.
 * F. Troyon et al., *MHD-limits to plasma confinement*, Plasma Phys. Control. Fusion 26 (1984) 209.
 * Y. R. Martin et al., *Power requirement for accessing the H-mode in ITER*, J. Phys. Conf. Ser. 123 (2008) 012033.

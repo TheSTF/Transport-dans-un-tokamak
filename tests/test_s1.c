@@ -87,21 +87,29 @@ int main(void) {
     check_rel("tau_E ITER",    tau_ipb98(&iter_ipb, 87e6), 3.68,   1e-2);
     check_rel("tau_E machine", tau_ipb98(&mach, 10e6),     0.0287, 1e-2);
 
-    /* Seuil L-H de Martin et al. (2008) : machine et Table 1 ITER (en D) */
+    /* Seuil L-H de Martin et al. (2008) : machine et Table 1 ITER (en D, M = 2) */
     check_rel("P_LH machine",  p_lh_martin(&mach), 1.9835e6, 1e-2);
     Params iter_d = iter;
+    iter_d.M = 2.0;
     iter_d.n = 0.5e20;
     check_rel("P_LH ITER n20=0.5 (Martin Tab.1 ~52 MW)", p_lh_martin(&iter_d), 52.6e6, 1.5e-2);
     iter_d.n = 1.0e20;
     check_rel("P_LH ITER n20=1.0 (Martin Tab.1 ~86 MW)", p_lh_martin(&iter_d), 86.5e6, 1.5e-2);
 
-    /* 4. Diagnostics 0D hors domaine : doivent retourner NaN */
+    /* 4. Diagnostics 0D hors domaine (0, negatifs, NaN, Inf) : doivent retourner NaN */
     check_true("tau_ipb98(P=0) -> NaN",    isnan(tau_ipb98(&mach, 0.0)));
     check_true("tau_ipb98(P<0) -> NaN",    isnan(tau_ipb98(&mach, -1.0e6)));
+    check_true("tau_ipb98(P=Inf) -> NaN",  isnan(tau_ipb98(&mach, INFINITY)));
     check_true("greenwald(NULL) -> NaN",   isnan(greenwald_density(NULL)));
     bad = mach;
     bad.a = bad.R0; /* eps = 1 -> singularite torique */
     check_true("q95(eps=1) -> NaN",        isnan(q95_estimate(&bad)));
+    bad = mach;
+    bad.R0 = INFINITY;
+    check_true("q95(R0=Inf) -> NaN",       isnan(q95_estimate(&bad)));
+    bad = mach;
+    bad.B0 = NAN;
+    check_true("p_lh_martin(B0=NaN)->NaN", isnan(p_lh_martin(&bad)));
 
     /* 5. Grille, symetrie, cas degeneres et volume du masque (65^2 puis 129^2) */
     Grid g_bad;
@@ -128,7 +136,12 @@ int main(void) {
     unsigned char *m65 = calloc(65u * 65u, sizeof(unsigned char));
     check_true("calloc m65", m65 != NULL);
     if (m65) {
-        mask_build(m65, &g65, &mach);
+        bad = mach;
+        bad.a = NAN;
+        m65[0] = 1u;
+        check_true("mask_build(a=NaN) rejete et remis a zero",
+                   mask_build(m65, &g65, &bad) == -1 && m65[0] == 0u);
+        check_true("mask_build 65x65", mask_build(m65, &g65, &mach) == 0);
         check_rel("volume masque 65x65", mask_volume(m65, &g65), V_exact, 2e-2);
         free(m65);
     }
@@ -138,7 +151,7 @@ int main(void) {
     unsigned char *m129 = calloc(129u * 129u, sizeof(unsigned char));
     check_true("calloc m129", m129 != NULL);
     if (m129) {
-        mask_build(m129, &g129, &mach);
+        check_true("mask_build 129x129", mask_build(m129, &g129, &mach) == 0);
         check_rel("volume masque 129x129", mask_volume(m129, &g129), V_exact, 1e-2);
         free(m129);
     }

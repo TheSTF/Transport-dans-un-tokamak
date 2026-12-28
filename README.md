@@ -91,7 +91,7 @@ Le développement suit un plan incrémental avec critères quantitatifs (détail
 | :---: | :--- | :---: | :---: |
 | **S1** | Diagnostics 0D ($\tau_E$ ITER $= 3{,}68\text{ s}$, $P_{LH}$), grille sécurisée, masque ($V \to 5{,}37\text{ m}^3$), export CSV traçable | $\pm 1\,\%$ / $\pm 2\,\%$ | **Validé & durci** |
 | **CA1** | Ordre de convergence spatial $L_2$ (solution manufacturée sur $33$, $65$, $129$ points) | $2{,}0 \pm 0{,}2$ | Planifié (S2) |
-| **CA2** | Résidu du bilan d'énergie $|dW/dt - (P_{\text{chauff}} - P_{\text{pertes}})| / P_{\text{chauff}}$ | $< 1\,\%$ | Planifié (S3) |
+| **CA2** | Résidu du bilan d'énergie : $\displaystyle \frac{\left\lvert \frac{dW}{dt}-(P_{\text{chauff}}-P_{\text{pertes}})\right\rvert}{P_{\text{chauff}}}$ | $< 1\,\%$ | Planifié (S3) |
 | **CA3** | Profil stationnaire vs solution analytique cylindrique ($R_0 = 100\text{ m}$, $\kappa = 1$, source uniforme) | écart max $< 2\,\%$ | Planifié (S3) |
 | **CA4** | Calibration de $\chi$ sur IPB98 ($H_{98} = 1{,}00 \pm 0{,}10$, $\tau_E = W_{\text{th}}/P_{\text{pertes}}$) et mesure de $T_0$ | valeur + incertitude | Planifié (S3) |
 | **CA5** | Affichage des 5 diagnostics 0D ($f_{GW}$, $\beta_N$, $q_{95}$, $nT_0\tau_E$, $P_{LH}$) avec statut OK/KO | 5 valeurs | Planifié (S3) |

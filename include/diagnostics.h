@@ -25,12 +25,12 @@ typedef struct {
 double kev_to_joule(double T_keV);
 double joule_to_kev(double T_J);
 
-<<<<<<< HEAD
+
 /* Diagnostics 0D (S1) -- retournent NAN si les entrees violent le domaine physique */
-=======
+
 /* fonctions de diagnostics 0D (S1) */
 
->>>>>>> 024bcc128ac2165626ed46222556c63e7df50e42
+
 double plasma_volume(const Params *p);               /* [m^3]  */
 double greenwald_density(const Params *p);           /* [m^-3] */
 double beta_max_troyon(const Params *p);             /* [%]    */
@@ -38,12 +38,9 @@ double q95_estimate(const Params *p);                /* [-]    */
 double tau_ipb98(const Params *p, double P_loss_W);  /* [s]    */
 double p_lh_martin(const Params *p);                 /* [W]    */
 
-<<<<<<< HEAD
 /* Note : diag_compute sera expose ici lors de son implementation au jalon S3. */
-=======
 /* fonctions de bilan d'energie 2D (S3) */
 
 void   diag_compute(Diag *d, const Field *T, const Field *T_old, const unsigned char *mask, const Params *p, double dt);
->>>>>>> 024bcc128ac2165626ed46222556c63e7df50e42
 
 #endif /* TOKAMAK_DIAGNOSTICS_H */

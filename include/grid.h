@@ -19,14 +19,10 @@ typedef struct {
     double *v; /* stockage linearise : v[i + nr * j], i rapide */
 } Field;
 
-<<<<<<< HEAD
-int    grid_init(Grid *g, const Params *p, int nr, int nz);
-=======
 
 /* prototypes et fonctions : qui permettent de manipuler la grille */
+int    grid_init(Grid *g, const Params *p, int nr, int nz);
 
-void   grid_init(Grid *g, const Params *p, int nr, int nz);
->>>>>>> 024bcc128ac2165626ed46222556c63e7df50e42
 double grid_r(const Grid *g, int i);
 double grid_z(const Grid *g, int j);
 

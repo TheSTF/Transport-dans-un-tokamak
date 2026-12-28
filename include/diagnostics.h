@@ -3,9 +3,7 @@
 
 #include "params.h"
 #include "grid.h"
-
 /* definition de la structure Diag : qui contient tous les diagnostics du tokamak */
-
 typedef struct {
     double W;      /* energie totale sur le masque [J] */
     double W_th;   /* energie thermique au-dessus de T_edge [J] */
@@ -21,15 +19,13 @@ typedef struct {
     double P_LH;   /* seuil L-H de Martin [W] */
 } Diag;
 
-/* fonctions de conversion d'unités */
+/* Conversions d'unites */
 double kev_to_joule(double T_keV);
 double joule_to_kev(double T_J);
 
-
-/* Diagnostics 0D (S1) -- retournent NAN si les entrees violent le domaine physique */
-
-/* fonctions de diagnostics 0D (S1) */
-
+/* Diagnostics 0D (S1) -- retournent NAN hors du domaine physique (NaN/Inf inclus).
+ * Note : p_lh_martin implemente l'Eq. (2) de Martin et al. (2008) calibree en
+ * deuterium pur (M = 2) ; en melange D-T, prevoir un facteur ~ 2 / M. */
 
 double plasma_volume(const Params *p);               /* [m^3]  */
 double greenwald_density(const Params *p);           /* [m^-3] */
@@ -39,8 +35,5 @@ double tau_ipb98(const Params *p, double P_loss_W);  /* [s]    */
 double p_lh_martin(const Params *p);                 /* [W]    */
 
 /* Note : diag_compute sera expose ici lors de son implementation au jalon S3. */
-/* fonctions de bilan d'energie 2D (S3) */
-
-void   diag_compute(Diag *d, const Field *T, const Field *T_old, const unsigned char *mask, const Params *p, double dt);
 
 #endif /* TOKAMAK_DIAGNOSTICS_H */

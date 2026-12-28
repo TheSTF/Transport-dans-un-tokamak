@@ -17,7 +17,7 @@ typedef struct {
     double *v; /* stockage linearise : v[i + nr * j], i rapide */
 } Field;
 
-void   grid_init(Grid *g, const Params *p, int nr, int nz);
+int    grid_init(Grid *g, const Params *p, int nr, int nz);
 double grid_r(const Grid *g, int i);
 double grid_z(const Grid *g, int j);
 

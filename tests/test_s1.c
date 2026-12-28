@@ -9,8 +9,8 @@
 
 static int failures = 0;
 
-<<<<<<< HEAD
 /* Rejette explicitement NaN et Inf : !(err <= tol) est vrai si err est NaN. */
+
 static void check_rel(const char *name, double got, double ref, double tol) {
     if (!isfinite(got) || !isfinite(ref)) {
         fprintf(stderr, "[FAIL] %s: valeur non finie (got=%.6g ref=%.6g)\n",
@@ -28,9 +28,8 @@ static void check_rel(const char *name, double got, double ref, double tol) {
         printf("[ OK ] %s: %.6g (err=%.2e)\n", name, got, err);
     }
 }
-=======
 static void check_rel(const char *name, double got, double ref, double tol);
->>>>>>> 024bcc128ac2165626ed46222556c63e7df50e42
+
 
 static void check_true(const char *name, int cond) {
     if (!cond) {
@@ -40,6 +39,9 @@ static void check_true(const char *name, int cond) {
         printf("[ OK ] %s\n", name);
     }
 }
+
+
+
 
 int main(void) {
     /* 1. Conversions keV <-> J : valeur absolue CODATA + aller-retour */
@@ -166,17 +168,6 @@ int main(void) {
 
     return (failures == 0) ? 0 : 1;
 }
-<<<<<<< HEAD
-=======
 
-static void check_rel(const char *name, double got, double ref, double tol) {
-    double err = fabs(got - ref) / fabs(ref);
-    if (err > tol) {
-        fprintf(stderr, "[FAIL] %s: got=%.6g ref=%.6g err=%.3e > %.3e\n",
-                name, got, ref, err, tol);
-        failures++;
-    } else {
-        printf("[ OK ] %s: %.6g (err=%.2e)\n", name, got, err);
-    }
-}
->>>>>>> 024bcc128ac2165626ed46222556c63e7df50e42
+
+

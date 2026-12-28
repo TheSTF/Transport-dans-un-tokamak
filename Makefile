@@ -1,4 +1,5 @@
 CC      := gcc
+PYTHON  := $(shell test -x .venv/bin/python && echo .venv/bin/python || echo python3)
 GIT_REV := $(shell git describe --always --dirty 2>/dev/null || echo unknown)
 WARN    := -std=c11 -Wall -Wextra -Werror -Wpedantic
 DEPFLAGS := -MMD -MP
@@ -40,7 +41,7 @@ asan: .git_hash
 
 figures: tokamak_cli
 	./tokamak_cli
-	python3 scripts/plot_mask.py
+	$(PYTHON) scripts/plot_mask.py
 
 clean:
 	rm -f $(LIB_OBJ) $(ALL_DEP) .git_hash .git_hash.tmp tokamak_cli test_s1 test_s1_asan

@@ -31,6 +31,7 @@ int io_write_csv(const char *path, const Field *f, const Params *p) {
     }
     if (rc_hdr < 0 || fprintf(fp, "R,Z,value\n") < 0) {
         fclose(fp);
+        remove(path);
         return -1;
     }
 
@@ -40,9 +41,10 @@ int io_write_csv(const char *path, const Field *f, const Params *p) {
         size_t row = (size_t)j * nr;
         for (int i = 0; i < f->g->nr; ++i) {
             double R = grid_r(f->g, i);
-            if (fprintf(fp, "%.8g,%.8g,%.10g\n",
+            if (fprintf(fp, "%.17g,%.17g,%.17g\n",
                         R, Z, f->v[(size_t)i + row]) < 0) {
                 fclose(fp);
+                remove(path);
                 return -1;
             }
         }
@@ -50,5 +52,9 @@ int io_write_csv(const char *path, const Field *f, const Params *p) {
 
     int had_err = ferror(fp);
     int rc_close = fclose(fp);
-    return (!had_err && rc_close == 0) ? 0 : -1;
+    if (had_err || rc_close != 0) {
+        remove(path);
+        return -1;
+    }
+    return 0;
 }

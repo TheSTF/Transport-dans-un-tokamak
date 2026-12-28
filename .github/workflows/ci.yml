@@ -11,11 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Installer les dépendances
-        run: sudo apt-get update && sudo apt-get install -y build-essential python3
-        
-      - name: Compiler et tester (ASan)
+
+      - name: Installer les dependances
+        run: sudo apt-get update && sudo apt-get install -y build-essential valgrind python3 python3-numpy python3-matplotlib
+
+      - name: Compiler tokamak_cli et executer les tests unitaires
         run: |
-          make asan
+          make
           make test
+
+      - name: Verifier sous AddressSanitizer et UBSan bloquants
+        run: make asan
+
+      - name: Verifier l'absence de fuites memoire sous Valgrind et le pipeline Python
+        run: |
+          valgrind --leak-check=full --errors-for-leak-kinds=all --error-exitcode=1 ./test_s1
+          valgrind --leak-check=full --errors-for-leak-kinds=all --error-exitcode=1 ./tokamak_cli
+          python3 scripts/plot_mask.py

@@ -3,7 +3,9 @@
 
 #include "params.h"
 #include "grid.h"
+
 /* definition de la structure Diag : qui contient tous les diagnostics du tokamak */
+
 typedef struct {
     double W;      /* energie totale sur le masque [J] */
     double W_th;   /* energie thermique au-dessus de T_edge [J] */

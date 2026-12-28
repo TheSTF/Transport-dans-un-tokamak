@@ -31,7 +31,10 @@ int    field_alloc(Field *f, const Grid *g);
 void   field_free(Field *f);
 
 /* prototypes et fonctions : qui permettent de manipuler les masques */
-void   mask_build(unsigned char *mask, const Grid *g, const Params *p);
+/* Construit le masque elliptique (1 dans le plasma, 0 hors du masque).
+ * mask_volume integre 2*pi*R*dR*dZ sur les noeuds actifs (supposes strictement
+ * interieurs au rectangle [R_min, R_max] x [Z_min, Z_max]). */
+int    mask_build(unsigned char *mask, const Grid *g, const Params *p);
 double mask_volume(const unsigned char *mask, const Grid *g);
 
 #endif /* TOKAMAK_GRID_H */

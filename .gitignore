@@ -11,3 +11,5 @@ test_s2_asan
 *.vtk
 .venv/
 .vscode/
+docs/*.pdf
+!docs/cahiers_des_charges*.pdf

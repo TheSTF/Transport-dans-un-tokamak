@@ -10,15 +10,19 @@ double joule_to_kev(double T_J) {
     return T_J / PHYS_KEV_TO_J;
 }
 
+static int pos_finite(double x) {
+    return isfinite(x) && (x > 0.0);
+}
+
 double plasma_volume(const Params *p) {
-    if (!p || p->R0 <= 0.0 || p->a <= 0.0 || p->kappa <= 0.0) {
+    if (!p || !pos_finite(p->R0) || !pos_finite(p->a) || !pos_finite(p->kappa)) {
         return NAN;
     }
     return 2.0 * PHYS_PI * PHYS_PI * p->R0 * p->a * p->a * p->kappa;
 }
 
 double greenwald_density(const Params *p) {
-    if (!p || p->Ip <= 0.0 || p->a <= 0.0) {
+    if (!p || !pos_finite(p->Ip) || !pos_finite(p->a)) {
         return NAN;
     }
     double Ip_MA = p->Ip * 1.0e-6;
@@ -27,7 +31,7 @@ double greenwald_density(const Params *p) {
 }
 
 double beta_max_troyon(const Params *p) {
-    if (!p || p->Ip <= 0.0 || p->a <= 0.0 || p->B0 <= 0.0) {
+    if (!p || !pos_finite(p->Ip) || !pos_finite(p->a) || !pos_finite(p->B0)) {
         return NAN;
     }
     double Ip_MA = p->Ip * 1.0e-6;
@@ -35,9 +39,9 @@ double beta_max_troyon(const Params *p) {
 }
 
 double q95_estimate(const Params *p) {
-    if (!p || p->R0 <= 0.0 || p->a <= 0.0 || p->a >= p->R0 ||
-        p->B0 <= 0.0 || p->Ip <= 0.0 || p->kappa <= 0.0 ||
-        fabs(p->delta) >= 1.0) {
+    if (!p || !pos_finite(p->R0) || !pos_finite(p->a) || p->a >= p->R0 ||
+        !pos_finite(p->B0) || !pos_finite(p->Ip) || !pos_finite(p->kappa) ||
+        !isfinite(p->delta) || fabs(p->delta) >= 1.0) {
         return NAN;
     }
     double eps   = p->a / p->R0;
@@ -53,9 +57,10 @@ double q95_estimate(const Params *p) {
 }
 
 double tau_ipb98(const Params *p, double P_loss_W) {
-    if (!p || !isfinite(P_loss_W) || P_loss_W <= 0.0 ||
-        p->Ip <= 0.0 || p->B0 <= 0.0 || p->n <= 0.0 ||
-        p->R0 <= 0.0 || p->a <= 0.0 || p->kappa <= 0.0 || p->M <= 0.0) {
+    if (!p || !pos_finite(P_loss_W) ||
+        !pos_finite(p->Ip) || !pos_finite(p->B0) || !pos_finite(p->n) ||
+        !pos_finite(p->R0) || !pos_finite(p->a) || !pos_finite(p->kappa) ||
+        !pos_finite(p->M)) {
         return NAN;
     }
     double Ip_MA = p->Ip * 1.0e-6;
@@ -75,8 +80,8 @@ double tau_ipb98(const Params *p, double P_loss_W) {
 }
 
 double p_lh_martin(const Params *p) {
-    if (!p || p->n <= 0.0 || p->B0 <= 0.0 ||
-        p->R0 <= 0.0 || p->a <= 0.0 || p->kappa <= 0.0) {
+    if (!p || !pos_finite(p->n) || !pos_finite(p->B0) ||
+        !pos_finite(p->R0) || !pos_finite(p->a) || !pos_finite(p->kappa)) {
         return NAN;
     }
     /* Loi de Martin et al. (2008), Eq. (2), calibree en deuterium (single-null) */

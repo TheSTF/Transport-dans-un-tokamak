@@ -1,8 +1,10 @@
 #include "grid.h"
 #include "constants.h"
+#include <assert.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 
 int grid_init(Grid *g, const Params *p, int nr, int nz) {
     if (!g || !p || nr < 2 || nz < 2) {
@@ -25,8 +27,15 @@ int grid_init(Grid *g, const Params *p, int nr, int nz) {
     return 0;
 }
 
-double grid_r(const Grid *g, int i) { return g->r_min + (double)i * g->dr; }
-double grid_z(const Grid *g, int j) { return g->z_min + (double)j * g->dz; }
+double grid_r(const Grid *g, int i) {
+    assert(g != NULL && i >= 0 && i < g->nr);
+    return g->r_min + (double)i * g->dr;
+}
+
+double grid_z(const Grid *g, int j) {
+    assert(g != NULL && j >= 0 && j < g->nz);
+    return g->z_min + (double)j * g->dz;
+}
 
 int field_alloc(Field *f, const Grid *g) {
     if (!f) {
@@ -66,15 +75,23 @@ void field_free(Field *f) {
     f->g = NULL;
 }
 
-void mask_build(unsigned char *mask, const Grid *g, const Params *p) {
-    if (!mask || !g || !p || g->nr < 2 || g->nz < 2 ||
-        p->a <= 0.0 || p->kappa <= 0.0) {
-        return;
+int mask_build(unsigned char *mask, const Grid *g, const Params *p) {
+    if (!mask || !g || g->nr < 2 || g->nz < 2) {
+        return -1;
+    }
+    size_t nr    = (size_t)g->nr;
+    size_t nz    = (size_t)g->nz;
+    if (nr > SIZE_MAX / nz) {
+        return -1;
+    }
+    if (!p || !isfinite(p->R0) || !isfinite(p->a) || !isfinite(p->kappa) ||
+        p->a <= 0.0 || p->kappa <= 0.0 || p->R0 <= 1.2 * p->a) {
+        memset(mask, 0, nr * nz);
+        return -1;
     }
 
     double inv_a2  = 1.0 / (p->a * p->a);
     double inv_ka2 = 1.0 / (p->kappa * p->a * p->kappa * p->a);
-    size_t nr      = (size_t)g->nr;
 
     for (int j = 0; j < g->nz; ++j) {
         double Z = grid_z(g, j);
@@ -86,6 +103,7 @@ void mask_build(unsigned char *mask, const Grid *g, const Params *p) {
             mask[(size_t)i + row] = (rho2 <= 1.0) ? 1u : 0u;
         }
     }
+    return 0;
 }
 
 double mask_volume(const unsigned char *mask, const Grid *g) {
@@ -93,17 +111,16 @@ double mask_volume(const unsigned char *mask, const Grid *g) {
         return 0.0;
     }
 
-    double vol       = 0.0;
-    double cell_area = g->dr * g->dz;
-    size_t nr        = (size_t)g->nr;
+    double sum_r = 0.0;
+    size_t nr    = (size_t)g->nr;
 
     for (int j = 0; j < g->nz; ++j) {
         size_t row = (size_t)j * nr;
         for (int i = 0; i < g->nr; ++i) {
             if (mask[(size_t)i + row]) {
-                vol += 2.0 * PHYS_PI * grid_r(g, i) * cell_area;
+                sum_r += grid_r(g, i);
             }
         }
     }
-    return vol;
+    return 2.0 * PHYS_PI * (g->dr * g->dz) * sum_r;
 }

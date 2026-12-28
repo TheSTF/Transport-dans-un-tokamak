@@ -38,7 +38,12 @@ int main(void) {
         return 1;
     }
 
-    mask_build(mask, &g, &p);
+    if (mask_build(mask, &g, &p) != 0) {
+        field_free(&f);
+        free(mask);
+        fprintf(stderr, "Erreur de construction du masque\n");
+        return 1;
+    }
     printf("V_mask = %.3f m^3 (65x65)\n", mask_volume(mask, &g));
 
     for (size_t k = 0; k < n_cells; ++k) {
